@@ -1,6 +1,6 @@
 file_format: "1"
 id: moudabella
-name: moudabella
+name: HASUobs
 type: shield
 url: https://github.com/badjeff/moudabella/
 requires: [pro_micro]
