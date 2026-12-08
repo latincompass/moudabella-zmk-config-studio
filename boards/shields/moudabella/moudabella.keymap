@@ -6,6 +6,9 @@
 
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
+/* Keep all behaviors compiled so ZMK Studio can offer them for remapping. */
+#define ZMK_BEHAVIORS_KEEP_ALL
+
 #include <behaviors.dtsi>
 #include <behaviors/mouse_keys.dtsi>
 #include <behaviors/mouse_key_press.dtsi>
