@@ -1,0 +1,11 @@
+file_format: "1"
+id: moudabella_dongle
+name: moudabella (split peripheral for Prospector dongle)
+type: shield
+url: https://github.com/latincompass/moudabella-zmk-config-studio
+requires: [xiao_ble]
+features:
+  - keys
+siblings:
+  - moudabella_pmw3610
+  - moudabella_paw3395

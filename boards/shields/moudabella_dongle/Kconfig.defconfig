@@ -1,0 +1,52 @@
+# moudabella as a split PERIPHERAL for the Prospector mouse dongle
+# Copyright (c) 2026
+# SPDX-License-Identifier: MIT
+
+if SHIELD_MOUDABELLA_DONGLE
+
+config ZMK_KEYBOARD_NAME
+    default "HASUobs"
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
+
+config ZMK_BLE
+    default y
+
+config ZMK_POINTING
+    default y
+
+config ZMK_USB
+    default n
+
+# PMW3610 sensor over SPI
+config SPI
+    default y
+
+config PINCTRL
+    default y
+
+config INPUT
+    default y
+
+config PMW3610_ALT
+    default y
+
+# EC11 scroll encoder
+config EC11
+    default y
+
+config EC11_TRIGGER_GLOBAL_THREAD
+    default y
+
+config NFCT_PINS_AS_GPIOS
+    default y
+
+# Larger input thread stack recommended for split peripherals
+config INPUT_THREAD_STACK_SIZE
+    default 1024
+
+endif

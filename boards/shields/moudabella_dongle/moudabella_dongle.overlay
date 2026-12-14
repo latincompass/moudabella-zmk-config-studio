@@ -1,0 +1,24 @@
+/*
+ * moudabella - split peripheral overlay
+ *
+ * Reuses the proven standalone PMW3610 wiring, then binds pd0 to a
+ * zmk,input-split device so motion events are forwarded to the dongle.
+ * Key matrix (kscan0) is unchanged: ZMK's split transport forwards key
+ * positions to the central automatically.
+ */
+
+#include "../moudabella/moudabella.dtsi"
+#include "../moudabella/moudabella_pmw3610.dtsi"
+
+/ {
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        mou0_split: mou0_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+            device = <&pd0>;
+        };
+    };
+};
