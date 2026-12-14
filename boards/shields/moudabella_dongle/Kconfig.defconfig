@@ -19,8 +19,9 @@ config ZMK_BLE
 config ZMK_POINTING
     default y
 
-config ZMK_USB
-    default n
+# NOTE: do not set ZMK_USB here. The xiao_ble ZMK board variant forces it and
+# an explicit `default n` produces a Kconfig "assigned y but got n" warning,
+# which ZMK CI treats as a fatal error.
 
 # PMW3610 sensor over SPI
 config SPI
@@ -35,14 +36,9 @@ config INPUT
 config PMW3610_ALT
     default y
 
-# EC11 scroll encoder
+# EC11 scroll encoder (EC11_TRIGGER_GLOBAL_THREAD is a choice symbol:
+# set it in .conf, not as a Kconfig `default`, or CI fails the build).
 config EC11
-    default y
-
-config EC11_TRIGGER_GLOBAL_THREAD
-    default y
-
-config NFCT_PINS_AS_GPIOS
     default y
 
 # Larger input thread stack recommended for split peripherals
