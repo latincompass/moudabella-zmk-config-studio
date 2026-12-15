@@ -100,6 +100,14 @@
                 };
         };
 
+        /* Same fix for standalone mouse firmware: ec_s emits wheel events
+         * on its own device, while mou0_mmv_il only listens to &pd0. */
+        ec_s_listener: ec_s_listener {
+                compatible = "zmk,input-listener";
+                status = "okay";
+                device = <&ec_s>;
+        };
+
         //*** Top view projection of key position ***
         //   0   3   6   <-- physical layout of L/M/R mouse button key
         //     1   2     <-- shoulder twins key
